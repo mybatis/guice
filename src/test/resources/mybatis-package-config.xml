@@ -27,7 +27,7 @@
   </settings>
 
   <typeHandlers>
-  	<package name="org.mybatis.guice"/>
+    <package name="org.mybatis.guice"/>
   </typeHandlers>
 
   <plugins>
