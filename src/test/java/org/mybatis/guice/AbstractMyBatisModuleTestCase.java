@@ -15,9 +15,11 @@
  */
 package org.mybatis.guice;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import jakarta.inject.Inject;
+import jakarta.inject.Named;
 
 import java.util.List;
 
@@ -33,6 +35,7 @@ public abstract class AbstractMyBatisModuleTestCase {
   private ContactMapperClient contactMapperClient;
 
   @Inject
+  @Named("updateInterceptor")
   private Counter counter;
 
   public void setContact(Contact contact) {
@@ -89,9 +92,9 @@ public abstract class AbstractMyBatisModuleTestCase {
   @Test
   void testCountInterceptor() throws Exception {
     counter.reset();
-    assert 0 == counter.getCount() : "Expected 0 update in counter, but was " + counter.getCount();
+    assertEquals(0, counter.getCount());
     this.contactMapperClient.update(contact);
-    assert 1 == counter.getCount() : "Expected 1 update in Executor, but was " + counter.getCount();
+    assertEquals(1, counter.getCount());
   }
 
 }

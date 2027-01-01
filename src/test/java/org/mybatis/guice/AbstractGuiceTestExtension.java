@@ -74,6 +74,7 @@ abstract class AbstractGuiceTestExtension implements AfterEachCallback, BeforeEa
         binder.bind(Contact.class).toInstance(contact);
         binder.bind(Contact.class).annotatedWith(named("contactWithAddress")).toInstance(contactWithAddress);
         binder.bind(Counter.class).toInstance(counter);
+        binder.bind(Counter.class).annotatedWith(named("updateInterceptor")).toInstance(new Counter());
       }
     });
     this.injector = createInjector(modules);
