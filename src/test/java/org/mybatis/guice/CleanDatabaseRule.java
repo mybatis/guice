@@ -19,6 +19,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.StringReader;
+import java.sql.Connection;
 import java.sql.Timestamp;
 
 import org.apache.ibatis.jdbc.ScriptRunner;
@@ -40,9 +41,8 @@ public class CleanDatabaseRule {
   }
 
   public void evaluate() throws Exception {
-    ScriptRunner runner = new ScriptRunner(
-        sqlSession.getConfiguration().getEnvironment().getDataSource().getConnection());
-    try {
+    try (Connection connection = sqlSession.getConfiguration().getEnvironment().getDataSource().getConnection()) {
+      ScriptRunner runner = new ScriptRunner(connection);
       runner.setAutoCommit(true);
       runner.setStopOnError(true);
       runner.runScript(new StringReader("DELETE FROM contact; "
@@ -54,8 +54,6 @@ public class CleanDatabaseRule {
           + addressConverter.convert(contactWithAddress.getAddress()) + "'); "));
       contact.setId(1);
       contactWithAddress.setId(2);
-    } finally {
-      sqlSession.getConfiguration().getEnvironment().getDataSource().getConnection().close();
     }
   }
 
