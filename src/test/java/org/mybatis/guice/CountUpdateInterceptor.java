@@ -16,6 +16,7 @@
 package org.mybatis.guice;
 
 import jakarta.inject.Inject;
+import jakarta.inject.Named;
 
 import java.util.Properties;
 
@@ -31,6 +32,7 @@ import org.apache.ibatis.plugin.Signature;
 public class CountUpdateInterceptor implements Interceptor {
 
   @Inject
+  @Named("updateInterceptor")
   private Counter counter;
 
   @Override
